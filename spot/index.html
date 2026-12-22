@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ART DOT — Open spot</title>
+<style>
+:root{color-scheme:light;background:#fcfaf2;color:#475141;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,420px);padding:28px;border:1px solid #d8d8d0;border-radius:20px;background:#fffdf7}
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:750;letter-spacing:.025em}.dot{width:12px;height:12px;border-radius:50%;background:#e8fe3e}
+h1{font-family:Georgia,serif;line-height:1.08;font-size:clamp(27px,8vw,40px);overflow-wrap:anywhere;margin:34px 0 10px}
+p{line-height:1.5;font-size:14px;color:#5c6557;margin:0 0 22px;overflow-wrap:anywhere}
+.actions{display:grid;gap:10px}a{text-decoration:none;color:inherit;font-weight:650;text-align:center;display:block;padding:14px 15px;border-radius:9px;border:1px solid #a8aca1}
+.primary{background:#e8fe3e;border-color:#e8fe3e}a:focus-visible{outline:3px solid #475141;outline-offset:3px}
+small{display:block;margin-top:21px;line-height:1.5;font-size:12px;color:#646c5d}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span class="dot" aria-hidden="true"></span>ART DOT</div>
+<h1 id="name">Open a shared spot</h1>
+<p id="location">This link opens a location shared from ART DOT.</p>
+<div class="actions" id="actions" hidden>
+<a class="primary" id="openApp" href="#">Open in ART DOT</a>
+<a id="maps" href="#">Open in Apple Maps</a>
+</div>
+<small id="note">If ART DOT is not installed, you can still view the spot in Apple Maps.</small>
+<noscript><p>Enable JavaScript to read this shared location.</p></noscript>
+</main>
+<script>
+(() => {
+ "use strict";
+ const name = document.getElementById("name"), locationLabel = document.getElementById("location"), note = document.getElementById("note");
+ try {
+  const token = window.location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{1,2048}$/.test(token)) throw Error("invalid token");
+  let base=token.replace(/-/g,"+").replace(/_/g,"/");
+  base += "=".repeat((4-base.length%4)%4);
+  const decoded = new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(base),ch=>ch.charCodeAt(0)));
+  const p=JSON.parse(decoded), length=s=>new TextEncoder().encode(s).length;
+  if (p.v!==1||typeof p.n!=="string"||!p.n.trim()||length(p.n)>180||
+   typeof p.c!=="string"||length(p.c)>80||typeof p.k!=="string"||!/^[A-Z]{2}$/.test(p.k)||
+   typeof p.a!=="number"||typeof p.o!=="number"||!Number.isFinite(p.a)||!Number.isFinite(p.o)||Math.abs(p.a)>90||Math.abs(p.o)>180) throw Error("invalid spot");
+  name.textContent=p.n;
+  let country=p.k==="ZZ"?"":p.k;
+  try { if(country) country=new Intl.DisplayNames(["en"],{type:"region"}).of(country)||country; } catch {}
+  locationLabel.textContent=[p.c,country].filter(Boolean).join(", ");
+  document.getElementById("openApp").href="artdot://spot/#"+token;
+  const map=new URL("https://maps.apple.com/");
+  map.searchParams.set("ll",p.a+","+p.o); map.searchParams.set("q",p.n);
+  document.getElementById("maps").href=map.href;
+  document.getElementById("actions").hidden=false;
+ } catch (_) {
+  name.textContent="Shared spot unavailable";
+  locationLabel.textContent="The link is incomplete or invalid.";
+  note.textContent="Ask the sender for a new ART DOT link.";
+ }
+})();
+</script>
+</body>
+</html>
