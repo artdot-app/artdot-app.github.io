@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>ART DOT — Open spot</title>
+<link rel="icon" href="artdot-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="artdot-icon.png">
 <style>
 :root{color-scheme:light;background:#fcfaf2;color:#475141;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px}
 main{width:min(100%,420px);padding:28px;border:1px solid #d8d8d0;border-radius:20px;background:#fffdf7}
-.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:750;letter-spacing:.025em}.dot{width:12px;height:12px;border-radius:50%;background:#e8fe3e}
+.brand{display:inline-block;border:0;padding:0;border-radius:13px;line-height:0;text-align:left}.brand img{display:block;width:108px;height:108px;border-radius:13px;object-fit:contain}
 h1{font-family:Georgia,serif;line-height:1.08;font-size:clamp(27px,8vw,40px);overflow-wrap:anywhere;margin:34px 0 10px}
 p{line-height:1.5;font-size:14px;color:#5c6557;margin:0 0 22px;overflow-wrap:anywhere}
 .actions{display:grid;gap:10px}a{text-decoration:none;color:inherit;font-weight:650;text-align:center;display:block;padding:14px 15px;border-radius:9px;border:1px solid #a8aca1}
@@ -20,7 +22,7 @@ small{display:block;margin-top:21px;line-height:1.5;font-size:12px;color:#646c5d
 </head>
 <body>
 <main>
-<div class="brand"><span class="dot" aria-hidden="true"></span>ART DOT</div>
+<a class="brand" href="../" aria-label="ART DOT home"><img src="artdot-icon.png" width="1024" height="1024" alt="ART DOT – Map Your Art"></a>
 <h1 id="name">Open a shared spot</h1>
 <p id="location">This link opens a location shared from ART DOT.</p>
 <div class="actions" id="actions" hidden>
